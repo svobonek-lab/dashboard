@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
 import { calculateDemoMargin, createDemoLead, DEMO_COLUMNS, DEMO_SEED, nextDemoJourneyStep, nextDemoStatus, parseDemoLeads, moveDemoLead } from '../src/features/public-demo/model/demoState.ts';
-import { getOwnerAttentionItems, getOwnerAverageMargin, getOwnerActiveJobs } from '../src/widgets/owner-dashboard';
+import { formatWaitingTime, getOwnerAttentionItems, getOwnerAverageMargin, getOwnerActiveJobs } from '../src/widgets/owner-dashboard';
 import { addDemoNote, createDemoLeadFromDraft, createInitialDemoNotes, createPublicDemoLeads, DEMO_NOTE_MAX_LENGTH, getDemoLeadNotes, moveDemoLeadStatus, patchDemoLead, removeDemoNote } from '../src/features/public-demo/model/demoWorkspace.ts';
 import { generateRealisticEmployees } from '../src/features/public-demo/model/demoData.ts';
 
@@ -125,4 +125,18 @@ test('demo notes are added to the top, trimmed, capped, scoped to one job and re
   assert.equal(addDemoNote(seed, 'demo-101', 'x'.repeat(DEMO_NOTE_MAX_LENGTH + 50), demoNow)[0].body.length, DEMO_NOTE_MAX_LENGTH);
   assert.equal(removeDemoNote(added, added[0].id).length, seed.length);
   assert.equal(removeDemoNote(added, 'missing'), added);
+});
+
+test('waiting time labels are Czech and ignore missing or unusable dates', () => {
+  const now = new Date('2026-11-30T12:00:00Z');
+  assert.equal(formatWaitingTime(undefined, now), null);
+  assert.equal(formatWaitingTime('26. 11. 2026', now), null);
+  assert.equal(formatWaitingTime('2030-01-01T00:00:00Z', now), null);
+  assert.equal(formatWaitingTime('2026-11-30T11:30:00Z', now), 'čeká méně než hodinu');
+  assert.equal(formatWaitingTime('2026-11-30T05:00:00Z', now), 'čeká 7 h');
+  assert.equal(formatWaitingTime('2026-11-29T05:00:00Z', now), 'čeká 1 den');
+  assert.equal(formatWaitingTime('2026-11-27T05:00:00Z', now), 'čeká 3 dny');
+  assert.equal(formatWaitingTime('2026-11-20T05:00:00Z', now), 'čeká 10 dní');
+  const [item] = getOwnerAttentionItems([{ id: 'a', status: 'New' as const, customerName: 'X', title: 'Y', price: 0, priority: 'Low' as const, assignedEmployeeName: '', createdDate: '2026-11-29T05:00:00Z' }], now);
+  assert.equal(item.deadline, 'Ozvat se zákazníkovi · čeká 1 den');
 });
