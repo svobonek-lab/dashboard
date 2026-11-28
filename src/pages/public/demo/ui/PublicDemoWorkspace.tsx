@@ -166,6 +166,11 @@ const PublicDemoContent: React.FC = () => {
   const selectedLead = selectedId ? leads.find((lead) => lead.id === selectedId) ?? null : null;
   const exitLink = landingOrigin ? { href: `${landingOrigin}/`, label: 'Zpět na web' } : { href: '/', label: 'Opustit demo' };
 
+  const pilotEmail = String(((import.meta as any).env || {}).VITE_COMPANY_EMAIL || '').trim().toLowerCase();
+  const pilotHref = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(pilotEmail)
+    ? `mailto:${pilotEmail}?subject=${encodeURIComponent('StavbaFlow pilot – mám zájem')}&body=${encodeURIComponent('Dobrý den, mám zájem o pilot StavbaFlow za 1 990 Kč na první měsíc.\n\nFirma:\nTelefon:')}`
+    : undefined;
+
   let content: React.ReactNode;
   if (!isLeadsArea) {
     content = (
@@ -219,7 +224,7 @@ const PublicDemoContent: React.FC = () => {
   return (
     <div className="public-demo" aria-label="Public demo">
       <p className="sr-only">Veřejné demo používá výhradně syntetická data. Změny se neukládají a po obnovení stránky zmizí.</p>
-      <DemoShell exitLink={exitLink} onReset={handleReset}>
+      <DemoShell exitLink={exitLink} pilotHref={pilotHref} onReset={handleReset}>
         <div className="mb-5 rounded-xl border border-blue-100 bg-blue-50 px-4 py-3 text-sm text-blue-900">Veřejné demo · pouze syntetická data · změny se neukládají</div>
         {content}
       </DemoShell>

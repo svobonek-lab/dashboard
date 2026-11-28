@@ -6,6 +6,7 @@ import { useRouter } from '@/shared/lib/router';
 interface DemoShellProps {
   children: React.ReactNode;
   exitLink: { href: string; label: string };
+  pilotHref?: string;
   onReset: () => void;
 }
 
@@ -24,7 +25,7 @@ const OUTSIDE_DEMO_ITEMS: Array<{ label: string; icon: LucideIcon }> = [
   { label: 'Integrace', icon: Zap },
 ];
 
-export const DemoShell: React.FC<DemoShellProps> = ({ children, exitLink, onReset }) => {
+export const DemoShell: React.FC<DemoShellProps> = ({ children, exitLink, pilotHref, onReset }) => {
   const { currentOrg, dbUser } = useOrganization();
   const { navigate, isActive } = useRouter();
   const [isDrawerOpen, setIsDrawerOpen] = useState(false);
@@ -169,6 +170,7 @@ export const DemoShell: React.FC<DemoShellProps> = ({ children, exitLink, onRese
             </div>
             <div className="flex items-center gap-2 shrink-0">
               <a href={exitLink.href} className="rounded-lg px-3 py-2 text-sm font-semibold text-slate-700 hover:bg-slate-100">{exitLink.label}</a>
+              {pilotHref ? <a href={pilotHref} className="rounded-lg bg-blue-600 px-3 py-2 text-sm font-semibold text-white hover:bg-blue-700">Chci pilot</a> : null}
               <a href="/login" className="rounded-lg border border-slate-200 px-3 py-2 text-sm font-semibold text-slate-700 hover:bg-slate-50">Přihlásit se</a>
             </div>
           </header>
