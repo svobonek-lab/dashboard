@@ -169,7 +169,7 @@ export const DemoShell: React.FC<DemoShellProps> = ({ children, exitLink, pilotH
               <span className="hidden sm:inline-block text-[11px] text-muted font-medium bg-surface-secondary px-2.5 py-1 rounded-full border border-border shrink-0">Firemní přehled</span>
             </div>
             <div className="flex items-center gap-2 shrink-0">
-              <a href={exitLink.href} className="rounded-lg px-3 py-2 text-sm font-semibold text-slate-700 hover:bg-slate-100">{exitLink.label}</a>
+              <a href={exitLink.href} className="hidden sm:inline-flex rounded-lg px-3 py-2 text-sm font-semibold text-slate-700 hover:bg-slate-100">{exitLink.label}</a>
               {pilotHref ? <a href={pilotHref} className="rounded-lg bg-blue-600 px-3 py-2 text-sm font-semibold text-white hover:bg-blue-700">Chci pilot</a> : null}
               <a href="/login" className="rounded-lg border border-slate-200 px-3 py-2 text-sm font-semibold text-slate-700 hover:bg-slate-50">Přihlásit se</a>
             </div>
