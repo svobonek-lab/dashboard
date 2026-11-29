@@ -166,7 +166,7 @@ const PublicDemoContent: React.FC = () => {
   const selectedLead = selectedId ? leads.find((lead) => lead.id === selectedId) ?? null : null;
   const exitLink = landingOrigin ? { href: `${landingOrigin}/`, label: 'Zpět na web' } : { href: '/', label: 'Opustit demo' };
 
-  const pilotEmail = String(((import.meta as any).env || {}).VITE_COMPANY_EMAIL || '').trim().toLowerCase();
+  const pilotEmail = String(((import.meta as any).env || {}).VITE_COMPANY_EMAIL || 'svobonek@gmail.com').trim().toLowerCase();
   const pilotHref = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(pilotEmail)
     ? `mailto:${pilotEmail}?subject=${encodeURIComponent('StavbaFlow pilot – mám zájem')}&body=${encodeURIComponent('Dobrý den, mám zájem o pilot StavbaFlow za 1 990 Kč na první měsíc.\n\nFirma:\nTelefon:')}`
     : undefined;
