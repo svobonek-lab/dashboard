@@ -109,7 +109,16 @@ function historyEntry(leadId: string, action: string, now: Date) {
 }
 
 /** Builds the full job records the real kanban and detail screens expect from the demo fixture. */
-export function createPublicDemoLeads(organizationId: string, employees: readonly Employee[]): Lead[] {
+const DEMO_LEAD_AGE_HOURS: Record<string, number> = { 'demo-101': 26, 'demo-102': 76, 'demo-105': 124, 'demo-103': 220, 'demo-104': 270 };
+const DEMO_LEAD_FILES: Record<string, Lead['files']> = {
+  'demo-101': [
+    { id: 'demo-101-f1', name: 'Zamereni_koupelny.pdf', type: 'pdf', url: '#', uploadedAt: '26. 11. 2026 9:25' },
+    { id: 'demo-101-f2', name: 'Foto_stavajici_koupelna.pdf', type: 'pdf', url: '#', uploadedAt: '26. 11. 2026 9:26' },
+  ],
+  'demo-103': [{ id: 'demo-103-f1', name: 'Cenova_nabidka_terasa.pdf', type: 'pdf', url: '#', uploadedAt: '25. 11. 2026 11:15' }],
+};
+
+export function createPublicDemoLeads(organizationId: string, employees: readonly Employee[], now: Date = new Date()): Lead[] {
   const byId = new Map(employees.map((employee) => [employee.id, employee]));
   return PUBLIC_DEMO_LEADS.map((seed) => {
     const details = DEMO_LEAD_DETAILS[seed.id];
@@ -132,7 +141,8 @@ export function createPublicDemoLeads(organizationId: string, employees: readonl
       assignedEmployeeName: employee?.name ?? '',
       thumbnail: '',
       photos: [],
-      files: [],
+      files: DEMO_LEAD_FILES[seed.id] ?? [],
+      createdDate: new Date(now.getTime() - (DEMO_LEAD_AGE_HOURS[seed.id] ?? 48) * 3_600_000).toISOString(),
       checklist: [],
       timeline: [],
       aiChat: [],
