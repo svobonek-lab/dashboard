@@ -215,7 +215,7 @@ test('landing presents the product and keeps contact and pricing accessible', as
   for (const width of [1440, 768, 390, 320]) {
     await page.setViewportSize({ width, height: 900 });
     await page.goto('/');
-    await expect(page.getByRole('heading', { level: 1, name: /Na stavbě máte dost práce/ })).toBeVisible();
+    await expect(page.getByRole('heading', { level: 1, name: /Žádná poptávka už nezapadne/ })).toBeVisible();
     await expect(page.getByLabel('Ukázka aplikace se syntetickými zakázkami')).toBeVisible();
     await expect(page.getByText(/1 990 Kč celkem za 30 dní/)).toBeVisible();
     const heroContact = page.getByRole('button', { name: 'Domluvit pilot', exact: true });
@@ -412,7 +412,7 @@ test('known public and gated routes have no uncaught page errors or viewport ove
       await page.goto(route, { waitUntil: 'domcontentloaded' });
       await expect(page.locator('#root'), `${route} @ ${width}px`).toBeAttached();
       if (route === '/' || route === '/landing' || route === '/prezentace') {
-        await expect(page.getByRole('heading', { level: 1, name: /Na stavbě máte dost práce/i }), route).toBeVisible({ timeout: 12_000 });
+        await expect(page.getByRole('heading', { level: 1, name: /Žádná poptávka už nezapadne/i }), route).toBeVisible({ timeout: 12_000 });
       }
       if (route === '/demo' || route === '/demo/leads') await expect(page.getByText('Veřejné demo · pouze syntetická data · změny se neukládají')).toBeVisible();
       if (route === '/login' || route.endsWith('/login')) await expect(page.getByRole('heading', { name: /Přihlášení/ })).toBeVisible();

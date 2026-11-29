@@ -197,8 +197,8 @@ export const LandingPage: React.FC = () => {
       <section className="sf-sales-hero">
         <div className="sf-sales-intro">
           <p className="sf-sales-audience"><HardHat size={18} aria-hidden="true" /> Pro stavební firmy a řemeslné týmy</p>
-          <h1>Na stavbě máte dost práce.<br />Mějte jasno i v zakázkách.</h1>
-          <p>Poptávky, lidé a rozpracované zakázky na jednom místě. Od prvního telefonu po dokončenou práci víte, kdo má co na starosti.</p>
+          <h1>Žádná poptávka už nezapadne.<br />Mějte jasno i v zakázkách.</h1>
+          <p>Poptávky, lidé a rozpracované zakázky na jednom místě. Vidíte, co čeká na odpověď, kdo to vyřizuje a v jakém je to stavu. Nastavení uděláme za vás.</p>
           <div className="sf-sales-actions">
             <button type="button" onClick={openPilotContact}>Domluvit pilot</button>
             {DEMO_DESTINATION.url && <a href={DEMO_DESTINATION.url}>Zobrazit ukázkovou firmu</a>}
